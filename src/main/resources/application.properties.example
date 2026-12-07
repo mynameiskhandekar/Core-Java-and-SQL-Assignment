@@ -1,0 +1,4 @@
+db.url=jdbc:mysql://localhost:3306/banking_db
+db.user=bank_user
+db.password=CHANGE_ME
+db.pool.size=20
