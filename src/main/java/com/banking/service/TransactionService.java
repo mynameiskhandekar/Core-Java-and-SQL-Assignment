@@ -178,6 +178,7 @@ public class TransactionService {
 
     private TransactionResult recordNonSuccess(TransactionRequest req, TransactionStatus status,
                                                ErrorCategory category, String reason, long start) {
+        boolean duplicate = false;
         if (canPersist(req)) {
             try (Connection conn = ds.getConnection()) {
                 conn.setAutoCommit(false);
@@ -190,13 +191,18 @@ public class TransactionService {
                 } catch (SQLException e) {
                     rollbackQuietly(conn);
                     if (e.getErrorCode() == MYSQL_DUPLICATE_KEY) {
-                        return handleDuplicate(req, start);      // id was already used by another request
+                        duplicate = true;                        // id already used by another request
+                    } else {
+                        throw e;
                     }
-                    throw e;
                 }
             } catch (SQLException e) {
                 log.error("Could not record outcome txnId={}", req.transactionId(), e);
             }
+        }
+        // Connection is released before the duplicate path acquires its own.
+        if (duplicate) {
+            return handleDuplicate(req, start);
         }
         return new TransactionResult(req.transactionId(), status, category, reason);
     }

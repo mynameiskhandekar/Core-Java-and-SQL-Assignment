@@ -29,7 +29,7 @@ public final class Database {
         cfg.setJdbcUrl(p.getProperty("db.url"));
         cfg.setUsername(p.getProperty("db.user"));
         cfg.setPassword(p.getProperty("db.password"));
-        cfg.setMaximumPoolSize(Integer.parseInt(p.getProperty("db.pool.size", "20")));
+        cfg.setMaximumPoolSize(Integer.getInteger("db.pool.size", Integer.parseInt(p.getProperty("db.pool.size", "20"))));
         return new HikariDataSource(cfg);
     }
 
