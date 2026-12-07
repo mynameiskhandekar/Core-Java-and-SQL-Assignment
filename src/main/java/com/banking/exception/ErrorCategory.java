@@ -1,0 +1,11 @@
+package com.banking.exception;
+
+public enum ErrorCategory {
+    INVALID_REQUEST,
+    INVALID_AMOUNT,
+    ACCOUNT_NOT_FOUND,
+    ACCOUNT_INACTIVE,
+    INSUFFICIENT_BALANCE,
+    DUPLICATE_TRANSACTION,
+    SYSTEM_ERROR
+}
